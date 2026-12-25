@@ -14,7 +14,8 @@ import type {
   TrendPoint
 } from '../types';
 
-const API_BASE = '/api/v1';
+const RAW_API_BASE = (import.meta.env.VITE_API_BASE as string | undefined)?.trim();
+const API_BASE = RAW_API_BASE ? RAW_API_BASE.replace(/\/+$/, '') : '/api/v1';
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
