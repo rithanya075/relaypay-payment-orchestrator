@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: relaypay-orchestrator
+  profiles:
+    default: local
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+relaypay:
+  security:
+    demo-api-key: ${RELAYPAY_DEMO_API_KEY:rp_live_demo_merchant_key_2026}
+    webhook-secret: ${RELAYPAY_WEBHOOK_SECRET:whsec_simulated_relaypay_demo_secret}
+    enforce-api-key: ${RELAYPAY_ENFORCE_API_KEY:false}
+    cors-origins: ${RELAYPAY_CORS_ORIGINS:http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173}
+    rate-limit-per-minute: ${RELAYPAY_RATE_LIMIT:300}
+  idempotency:
+    ttl-hours: 24
+    lock-timeout-seconds: 30
+  health-monitor:
+    interval-ms: 15000
+    enabled: true
+  recovery:
+    interval-ms: 10000
+    enabled: true
+  currency:
+    default: INR
+    locale: en-IN
+  redis:
+    enabled: false
