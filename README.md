@@ -2,6 +2,13 @@
 
 [![RelayPay CI](https://github.com/rithanya075/relaypay-payment-orchestrator/actions/workflows/ci.yml/badge.svg)](https://github.com/rithanya075/relaypay-payment-orchestrator/actions/workflows/ci.yml)
 
+### Live Deployment
+- **Frontend Dashboard (Vercel):** https://relaypay-payment-orchestrator.vercel.app
+- **Backend API (Render):** https://relaypay-backend-9139.onrender.com
+- **Health Check:** https://relaypay-backend-9139.onrender.com/api/v1/health
+
+> *Note: Hosted on Render's free tier — the first request after idle may take ~30–50 seconds to wake the backend.*
+
 An India-focused (`INR` / `en-IN` / `₹`) software engineering project demonstrating an intelligent, resilient payment orchestration layer between merchants and multiple independent simulated payment providers.
 
 > **Disclaimer:** All three payment providers (`NOVA_PAY`, `VELTRIX`, `KINETIX`) are **simulated adapters**. No real money, cards, bank accounts, UPI rails, or payment networks are connected.
